@@ -1,1 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101d39;--blue:#3867f5;--muted:#77839b;--line:#e7ebf3;--bg:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:'DM Sans',sans-serif}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1120px)/2),24px)}
+.brand{font-family:Manrope,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.4px}.brand-mark{display:inline-grid;place-items:center;background:#eaf0ff;color:var(--blue);width:32px;height:32px;border-radius:10px;margin-right:9px}
+.status{font-size:12px;color:#65718a}.status i{display:inline-block;width:7px;height:7px;background:#25b77a;border-radius:50%;margin-right:7px}
+main{max-width:960px;margin:0 auto;padding:62px 24px 30px}.hero{padding:0 4px 36px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:700;color:var(--blue)}
+h1{font:800 clamp(36px,6vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-2.5px;margin:16px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);font-size:15px;max-width:550px;line-height:1.7}
+.stats{display:flex;gap:42px;margin-top:28px}.stats div{display:flex;flex-direction:column;gap:3px}.stats strong{font:800 21px Manrope}.stats small{font-size:11px;color:var(--muted)}
+.exam-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 34px;box-shadow:0 12px 40px #24375b0b}.exam-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}.exam-heading h2{font:700 21px Manrope;margin:7px 0 0;letter-spacing:-.6px}.pill{background:#eef2ff;color:#3d63d9;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:700}
+.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:28px 0 9px}.progress{height:5px;background:#edf0f6;border-radius:9px;overflow:hidden}.progress div{height:100%;width:0;background:var(--blue);transition:width .2s}
+.question{padding:27px 0;border-bottom:1px solid var(--line)}.question-number{font-size:10px;letter-spacing:1.3px;color:#8b96aa;font-weight:700}.question h3{font:700 16px Manrope;margin:10px 0 16px}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;font-size:12px;color:#4c5870;cursor:pointer;transition:.15s}.option:hover{border-color:#aabaff;background:#f8f9ff}.option input{position:absolute;opacity:0}.radio{width:15px;height:15px;border:1.5px solid #bdc6d6;border-radius:50%;flex:none}.option:has(input:checked){border-color:var(--blue);background:#f4f6ff;color:var(--navy)}.option input:checked+.radio{border:5px solid var(--blue)}
+.submit-btn{width:100%;border:0;border-radius:9px;background:var(--blue);color:white;padding:15px;font:700 13px Manrope;margin-top:26px;cursor:pointer;box-shadow:0 7px 15px #3867f533}.submit-btn span{float:right;font-size:18px;line-height:14px}
+.result{margin-top:20px;padding:22px;border-radius:12px;background:#effaf5;text-align:center}.result-score{font:800 38px Manrope;color:#159568}.result h3{margin:5px}.result p{font-size:12px;color:#60716c}footer{text-align:center;color:#9aa4b5;font-size:11px;padding:28px}
+@media(max-width:620px){main{padding-top:38px}.exam-card{padding:22px 18px}.options{grid-template-columns:1fr}.stats{gap:22px}.status{display:none}.exam-heading h2{font-size:17px}}
 
