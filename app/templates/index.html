@@ -1,1 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ portal_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span> {{ portal_name }}</div>
+    <span class="status"><i></i> Exam environment online</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">CLOUD SKILLS • PRACTICE EXAM</div>
+      <h1>Test your knowledge.<br><span>Build your future.</span></h1>
+      <p>A sample technical assessment running in containers on Azure Kubernetes Service.</p>
+      <div class="stats">
+        <div><strong>05</strong><small>Questions</small></div>
+        <div><strong>10</strong><small>Minutes suggested</small></div>
+        <div><strong>100%</strong><small>Practice mode</small></div>
+      </div>
+    </section>
+    <section class="exam-card">
+      <div class="exam-heading">
+        <div><div class="eyebrow">ASSESSMENT 01</div><h2>Azure & Kubernetes Fundamentals</h2></div>
+        <span class="pill">Beginner</span>
+      </div>
+      <div class="progress-row"><span id="progress-label">0 of 5 answered</span><span id="progress-percent">0%</span></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <form id="exam-form">
+        {% for q in questions %}
+        <article class="question">
+          <div class="question-number">QUESTION {{ "%02d"|format(q.id) }}</div>
+          <h3>{{ q.question }}</h3>
+          <div class="options">
+            {% for option in q.options %}
+            <label class="option">
+              <input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}">
+              <span class="radio"></span><span>{{ option }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+        <button type="submit" class="submit-btn">Submit answers <span>→</span></button>
+      </form>
+      <div id="result" class="result" hidden></div>
+    </section>
+    <footer>Demo assessment · Powered by Flask, Docker & Azure Kubernetes Service</footer>
+  </main>
+  <script>
+    const form = document.getElementById('exam-form');
+    const bar = document.getElementById('progress-bar');
+    const label = document.getElementById('progress-label');
+    const pct = document.getElementById('progress-percent');
+    const total = {{ questions|length }};
+    form.addEventListener('change', () => {
+      const count = new Set([...form.querySelectorAll('input:checked')].map(x => x.name)).size;
+      const p = Math.round(count / total * 100);
+      bar.style.width = p + '%'; label.textContent = `${count} of ${total} answered`; pct.textContent = p + '%';
+    });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const answers = {};
+      for (const [key, value] of new FormData(form).entries()) answers[key] = Number(value);
+      if (Object.keys(answers).length !== total) {
+        alert('Please answer all questions before submitting.'); return;
+      }
+      const response = await fetch('/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(answers)});
+      const result = await response.json();
+      const panel = document.getElementById('result');
+      panel.hidden = false;
+      panel.innerHTML = `<div class="result-score">${result.score}/${result.total}</div><h3>${result.percentage >= 60 ? 'Great work!' : 'Keep practising!'}</h3><p>You scored ${result.percentage}%. This is a demo exam; no personal data is stored.</p>`;
+      panel.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  </script>
+</body>
+</html>
 
