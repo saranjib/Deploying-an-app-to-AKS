@@ -1,5 +1,5 @@
 # Deploying an app to AKS using Azure DevOps & Azure Cloud Shell
-A GitHub-ready sample project that follows the supplied architecture: a Dockerized online exam portal is pulled from Docker Hub and runs as four Kubernetes Pods on Azure Kubernetes Service. A Kubernetes `LoadBalancer` Service exposes the application on port **80** and forwards traffic to container port **3000**.
+A Dockerized online exam portal is pulled from Docker Hub and runs as four Kubernetes Pods on Azure Kubernetes Service. A Kubernetes `LoadBalancer` Service exposes the application on port **80** and forwards traffic to container port **3000**.
 
 ## Architecture
 
@@ -145,8 +145,5 @@ The included workflow builds and pushes the image when application files change 
 
 The workflow publishes `DOCKERHUB_USERNAME/online-exam-portal:1.0.0`. Update the image reference in the Kubernetes Deployment to match your username.
 
-## Notes and scope
-
-This is a portfolio/learning implementation of the supplied diagram, not a production exam platform. Before production use, add identity and role-based access, a database for users/questions/results, exam session controls, secure secret management, TLS/Ingress or a custom domain, network restrictions, backups, monitoring, and a formal security review.
 
 
