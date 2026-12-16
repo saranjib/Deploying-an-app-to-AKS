@@ -145,5 +145,16 @@ The included workflow builds and pushes the image when application files change 
 
 The workflow publishes `DOCKERHUB_USERNAME/online-exam-portal:1.0.0`. Update the image reference in the Kubernetes Deployment to match your username.
 
+---
+
+<div align="center">
+
+**If this project helped you, give the repo a ⭐. It helps more people find it.**
+
+Built with ❤️ by **Saranjib Kuanar**
+
+</div>
+
+
 
 
