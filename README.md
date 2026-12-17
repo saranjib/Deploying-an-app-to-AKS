@@ -1,4 +1,4 @@
-# Deploying an app to AKS using Azure DevOps & Azure Cloud Shell
+# Deploying an app to AKS using Azure DevOps
 A Dockerized online exam portal is pulled from Docker Hub and runs as four Kubernetes Pods on Azure Kubernetes Service. A Kubernetes `LoadBalancer` Service exposes the application on port **80** and forwards traffic to container port **3000**.
 
 ## Architecture
